@@ -10,6 +10,10 @@ const userRoutes        = require('./routes/api.js');
 
 const app = express();
 
+if (!process.env.NODE_ENV) {
+  process.env.NODE_ENV = 'test';
+}
+
 app.use('/public', express.static(process.cwd() + '/public'));
 app.use(cors({origin: '*'})); //For FCC testing purposes only
 
